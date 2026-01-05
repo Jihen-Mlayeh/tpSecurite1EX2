@@ -1,5 +1,6 @@
 package com.example.mascot
 
+import com.security.shield.SecurityChecker
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -27,6 +28,8 @@ import com.example.mascot.security.SecurityManager
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        SecurityChecker.checkAndProtect(this)
+
         super.onCreate(savedInstanceState)
 
         // ⚠️ POINT D'INJECTION : Vérifications de sécurité AU DÉBUT
